@@ -28,7 +28,7 @@
     <title>ØJE Tools — software for live shows</title>
     <meta
       name="description"
-      content="Tools from ØJE Studio for live shows — MA2 and MA3 Timecode Tools (edit timecode shows in the browser), LTC Generator (SMPTE WAVs with your track on the second channel) and ØJE Cue Monitor (LTC reader + cue list with a phone remote)."
+      content="Edit grandMA timecode, generate LTC and follow cues. Download PlayAUDIO2D Scenes, ØJE Tune Control and ØJE RTP for live playback and MIDI routing."
     />
     <link rel="icon" type="image/png" href="./icon.png" />
     <meta name="theme-color" content="#0f0f0f" />
@@ -38,7 +38,7 @@
     <link rel="apple-touch-icon" href="./icon.png" />
     <link rel="canonical" href="https://tools.oje.studio/" />
     <meta property="og:title" content="ØJE Tools — software for live shows" />
-    <meta property="og:description" content="MA2 and MA3 Timecode Tools, LTC Generator and ØJE Cue Monitor — software written at front of house." />
+    <meta property="og:description" content="MA2 and MA3 Timecode Tools, LTC Generator, ØJE Cue Monitor, PlayAUDIO2D Scenes, ØJE Tune Control and ØJE RTP." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tools.oje.studio/" />
     <meta property="og:site_name" content="ØJE Tools" />
@@ -48,7 +48,7 @@
     <meta property="og:image:alt" content="ØJE Tools — MA2 Timecode Tools, LTC Generator and ØJE Cue Monitor" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ØJE Tools — software for live shows" />
-    <meta name="twitter:description" content="MA2 and MA3 Timecode Tools, LTC Generator and ØJE Cue Monitor — software written at front of house." />
+    <meta name="twitter:description" content="MA2 and MA3 Timecode Tools, LTC Generator, ØJE Cue Monitor, PlayAUDIO2D Scenes, ØJE Tune Control and ØJE RTP." />
     <meta name="twitter:image" content="https://tools.oje.studio/og.png" />
     <script type="application/ld+json">
       {
@@ -91,6 +91,36 @@
             "operatingSystem": "macOS, Windows",
             "url": "https://tools.oje.studio/#t/cuemon",
             "publisher": { "@type": "Organization", "name": "ØJE Studio" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "PlayAUDIO2D Scenes",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "macOS 12 or later",
+            "softwareVersion": "1.7.0",
+            "url": "https://tools.oje.studio/#t/playaudio2d",
+            "downloadUrl": "https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/PlayAUDIO2D-Scenes-1.7.0-macOS.dmg",
+            "publisher": { "@type": "Organization", "name": "ØJE Studio" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ØJE Tune Control",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "macOS 12 or later",
+            "softwareVersion": "0.6.0",
+            "url": "https://tools.oje.studio/#t/tune-control",
+            "downloadUrl": "https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/OJE-Tune-Control-0.6.0-macOS.dmg",
+            "publisher": { "@type": "Organization", "name": "ØJE Studio" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ØJE RTP",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "macOS 13 or later",
+            "softwareVersion": "1.3.0",
+            "url": "https://tools.oje.studio/#t/rtp",
+            "downloadUrl": "https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/OJE-RTP-1.3.0-macOS.dmg",
+            "publisher": { "@type": "Organization", "name": "ØJE Studio" }
           }
         ]
       }
@@ -123,7 +153,8 @@
       </header>
 
       <section class="section tools-section" id="tools">
-        <div class="tools-grid">
+        <h2 class="eyebrow" id="timecode-tools">Timecode &amp; cues</h2>
+        <div class="tools-grid timecode-tools" role="group" aria-labelledby="timecode-tools">
           <!-- MA3 Timecode Tools -->
           <button class="tool-card" type="button" data-detail="ma3">
             <span class="tool-thumb ma3-preview" aria-hidden="true">
@@ -180,6 +211,51 @@
                 <span class="tool-tag alt">Desktop</span>
               </span>
               <span class="tool-line">Reads LTC/SMPTE off any audio input and fires your cue list by timecode — full-screen operator view, a remote on every phone.</span>
+              <span class="tool-go">Details ▸</span>
+            </span>
+          </button>
+        </div>
+
+        <h2 class="eyebrow" id="playback-tools">Playback &amp; MIDI</h2>
+        <div class="tools-grid playback-tools" role="group" aria-labelledby="playback-tools">
+          <!-- PlayAUDIO2D Scenes -->
+          <button class="tool-card" type="button" data-detail="playaudio2d">
+            <span class="tool-thumb playback-shot"><img src="./tools/playaudio2d-scenes.png" alt="" /></span>
+            <span class="tool-info">
+              <span class="tool-head">
+                <img class="tool-ic" src="./tools/playaudio2d-icon.png" alt="" />
+                <span class="tool-name">PlayAUDIO2D Scenes</span>
+                <span class="tool-tag alt">macOS · VST3</span>
+              </span>
+              <span class="tool-line">Check both USB audio feeds and switch between playback Macs with a MIDI clip in Ableton Live.</span>
+              <span class="tool-go">Details ▸</span>
+            </span>
+          </button>
+
+          <!-- ØJE Tune Control -->
+          <button class="tool-card" type="button" data-detail="tune-control">
+            <span class="tool-thumb playback-shot"><img src="./tools/tune-control.png" alt="" /></span>
+            <span class="tool-info">
+              <span class="tool-head">
+                <img class="tool-ic" src="./tools/tune-icon.png" alt="" />
+                <span class="tool-name">ØJE Tune Control</span>
+                <span class="tool-tag alt">macOS · VST3</span>
+              </span>
+              <span class="tool-line">Cue Auto-Tune changes from Ableton Live. Send key, scale, retune speed, humanize and bypass to the vocal rig.</span>
+              <span class="tool-go">Details ▸</span>
+            </span>
+          </button>
+
+          <!-- ØJE RTP -->
+          <button class="tool-card" type="button" data-detail="rtp">
+            <span class="tool-thumb playback-shot"><img src="./tools/rtp.png" alt="" /></span>
+            <span class="tool-info">
+              <span class="tool-head">
+                <img class="tool-ic" src="./tools/rtp-icon.png" alt="" />
+                <span class="tool-name">ØJE RTP</span>
+                <span class="tool-tag alt">macOS</span>
+              </span>
+              <span class="tool-line">Receive RTP-MIDI over the network. Route each session to a virtual MIDI port or a hardware output and watch the connections from the stage.</span>
               <span class="tool-go">Details ▸</span>
             </span>
           </button>
@@ -451,6 +527,185 @@
           <img src="./tools/cuemon-cues.png" alt="ØJE Cue Monitor — the cue editor: a non-linear cue list with timecode, sections and live signal" />
           <figcaption>The cue editor — the live cue list, timecode and signal in one window.</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <!-- ───────── PlayAUDIO2D Scenes — detail ───────── -->
+    <div id="detail-playaudio2d" class="tool-detail" aria-hidden="true">
+      <header class="app-bar">
+        <div class="brand-lock">
+          <span class="nav-logo"><img src="./oje-logo.svg" alt="ØJE Studio" /></span>
+          <span class="brand-tools">TOOLS</span>
+        </div>
+        <span class="app-bar-sep">·</span>
+        <span class="app-bar-tool">PlayAUDIO2D Scenes</span>
+        <span class="nav-spacer"></span>
+        <button class="app-close" type="button" data-close-detail>← back</button>
+      </header>
+      <div class="detail-body">
+        <div class="detail-hero">
+          <div class="detail-shot playback-shot">
+            <img src="./tools/playaudio2d-scenes.png" alt="Example of PlayAUDIO2D Scenes with scene B active and a four-bar MIDI clip ready to drag" />
+          </div>
+          <div class="detail-intro">
+            <p class="eyebrow">VST3 plug-in · macOS 12+ · Apple silicon and Intel</p>
+            <h2>PlayAUDIO2D Scenes</h2>
+            <p class="sub">When two Macs share one iConnectivity PlayAUDIO2D, you can cue the changeover from Live. Drag a scene clip onto a MIDI track, then play it to request A or B. The plug-in shows which scene the interface confirms.</p>
+            <div class="cta-row">
+              <a class="cta primary" href="https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/PlayAUDIO2D-Scenes-1.7.0-macOS.dmg">Download for Mac ↓<span class="cta-sub">1.7.0 · DMG · Preview</span></a>
+              <a class="cta ghost" href="#playaudio2d-install">Setup ↓</a>
+            </div>
+            <p class="preview-note">This preview is signed locally and hasn’t been notarized by Apple. macOS may block it when Live scans the plug-in. <a href="https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/SHA256SUMS.txt">SHA-256 checksums</a></p>
+          </div>
+        </div>
+        <section class="features" aria-label="Features">
+          <div class="feature">
+            <h3>Cue the changeover</h3>
+            <p>Choose a length from 1 to 32 bars. The clip follows the active scene. Offline, choose A or B to prepare the cue without switching the interface.</p>
+          </div>
+          <div class="feature">
+            <h3>Check both Macs</h3>
+            <p>See incoming audio for A and B. Allow each Mac to call only its own scene. With <strong>Switch only in silence</strong> enabled, a request is blocked while the active outputs are playing.</p>
+          </div>
+          <div class="feature">
+            <h3>Route the failover tone</h3>
+            <p>Choose the plug-in’s <strong>Failover Tone</strong> output on a separate audio track. Send it only to the USB channel set in Auracle X. Keep it out of the main mix. The interface handles failover.</p>
+          </div>
+        </section>
+        <div class="detail-hero" id="playaudio2d-install">
+          <div class="detail-shot playback-shot">
+            <img src="./tools/playaudio2d-settings.png" alt="Scene permissions, MIDI notes, silence check and failover tone settings" />
+          </div>
+          <section class="guide-card">
+            <h3>Install in Ableton Live</h3>
+            <ol>
+              <li>Quit Live and open the DMG. Drag <strong>PlayAUDIO2D Scenes.vst3</strong> onto <strong>VST3 Folder</strong>.</li>
+              <li>Connect the interface over USB. Reopen Live and add the plug-in to a MIDI track. Enable <strong>Use VST3 Plug-In System Folders</strong> if needed.</li>
+              <li>In Live 12.4, drag a clip into Arrangement or an empty Session slot. The default notes are C3 for A and D3 for B on channel 1.</li>
+            </ol>
+            <p>Keep the A/B buttons locked while editing. MIDI cues still work, so turn off MIDI Note Editor Preview. Test the changeover on your rig before the show.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────── ØJE Tune Control — detail ───────── -->
+    <div id="detail-tune-control" class="tool-detail" aria-hidden="true">
+      <header class="app-bar">
+        <div class="brand-lock">
+          <span class="nav-logo"><img src="./oje-logo.svg" alt="ØJE Studio" /></span>
+          <span class="brand-tools">TOOLS</span>
+        </div>
+        <span class="app-bar-sep">·</span>
+        <span class="app-bar-tool">ØJE Tune Control</span>
+        <span class="nav-spacer"></span>
+        <button class="app-close" type="button" data-close-detail>← back</button>
+      </header>
+      <div class="detail-body">
+        <div class="detail-hero">
+          <div class="detail-shot playback-shot">
+            <img src="./tools/tune-control.png" alt="Tune Control set to C minor with a 20 ms retune speed and MIDI output through Live" />
+          </div>
+          <div class="detail-intro">
+            <p class="eyebrow">VST3 plug-in · macOS 12+ · Apple silicon and Intel</p>
+            <h2>ØJE Tune Control</h2>
+            <p class="sub">Put a key change exactly where the song needs it. Drag a clip into Live or automate the settings. Tune Control sends MIDI CCs to your own Auto-Tune setup, which handles the audio.</p>
+            <div class="cta-row">
+              <a class="cta primary" href="https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/OJE-Tune-Control-0.6.0-macOS.dmg">Download for Mac ↓<span class="cta-sub">0.6.0 · DMG · Preview</span></a>
+              <a class="cta ghost" href="#tune-control-install">Setup ↓</a>
+            </div>
+            <p class="preview-note">This preview is signed locally and hasn’t been notarized by Apple. macOS may block it when Live scans the plug-in. <a href="https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/SHA256SUMS.txt">SHA-256 checksums</a></p>
+          </div>
+        </div>
+        <section class="features" aria-label="Features">
+          <div class="feature">
+            <h3>Write the key as a note</h3>
+            <p>In Key mode, C3–B3 select minor keys and C4–B4 select major keys. C0 holds the configured bypass state until the next key note.</p>
+          </div>
+          <div class="feature">
+            <h3>Adjust the vocal settings</h3>
+            <p>With MPE enabled, use Slide for retune speed and Pressure for humanize. You can also draw automation in Live.</p>
+          </div>
+          <div class="feature">
+            <h3>Match the receiving rig</h3>
+            <p>Choose the RS Host or UAD Realtime scale profile. Use <strong>Send all</strong> to check the values on the receiving system. New instances repeat the current settings every 500 ms during playback.</p>
+          </div>
+        </section>
+        <div class="detail-hero" id="tune-control-install">
+          <div class="detail-shot playback-shot">
+            <img src="./tools/tune-settings.png" alt="Tune Control MIDI output, CC assignments and Auto Resend settings" />
+          </div>
+          <section class="guide-card">
+            <h3>Install and route MIDI</h3>
+            <ol>
+              <li>Quit Live, open the DMG and drag <strong>OJE Tune Control.vst3</strong> onto <strong>VST3 Folder</strong>. Reopen Live and add the plug-in to a MIDI track.</li>
+              <li>For one track, choose a <strong>Direct MIDI</strong> output and channel in Settings. To route through Live, use a second MIDI track. Set <strong>MIDI From</strong> to the plug-in track, then the plug-in itself. Set <strong>Monitor</strong> to <strong>In</strong> and select your destination in <strong>MIDI To</strong>.</li>
+              <li>Match the CC numbers on the receiver. Play a key note, C0 and the same key again. Check the sound and the receiver’s display.</li>
+            </ol>
+            <p>Turn off <strong>Auto Resend</strong> if your receiver toggles bypass on every message.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────── ØJE RTP — detail ───────── -->
+    <div id="detail-rtp" class="tool-detail" aria-hidden="true">
+      <header class="app-bar">
+        <div class="brand-lock">
+          <span class="nav-logo"><img src="./oje-logo.svg" alt="ØJE Studio" /></span>
+          <span class="brand-tools">TOOLS</span>
+        </div>
+        <span class="app-bar-sep">·</span>
+        <span class="app-bar-tool">ØJE RTP</span>
+        <span class="nav-spacer"></span>
+        <button class="app-close" type="button" data-close-detail>← back</button>
+      </header>
+      <div class="detail-body">
+        <div class="detail-hero">
+          <div class="detail-shot playback-shot">
+            <img src="./tools/rtp.png" alt="Example RTP sessions routing vocals to a virtual MIDI port and drums to a drum module on macOS" />
+          </div>
+          <div class="detail-intro">
+            <p class="eyebrow">Desktop app · macOS 13+ · Apple silicon and Intel</p>
+            <h2>ØJE RTP</h2>
+            <p class="sub">Send vocal cues to a software host and drum changes to a hardware module. ØJE RTP receives both streams on one Mac and lets you choose a separate local MIDI destination for each.</p>
+            <div class="cta-row">
+              <a class="cta primary" href="https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/OJE-RTP-1.3.0-macOS.dmg">Download for Mac ↓<span class="cta-sub">1.3.0 · DMG · Preview</span></a>
+              <a class="cta ghost" href="#rtp-install">Setup ↓</a>
+            </div>
+            <p class="preview-note">This preview is signed locally and hasn’t been notarized by Apple. macOS may block it on first launch. <a href="https://github.com/oje-studio/ma2-tc-cut/releases/download/playback-2026-12/SHA256SUMS.txt">SHA-256 checksums</a></p>
+          </div>
+        </div>
+        <section class="features" aria-label="Features">
+          <div class="feature">
+            <h3>Find a session</h3>
+            <p>Add a session from Bonjour or enter its IP address and control port. A listing in Bonjour means the device is visible on the network. Connect to start receiving MIDI.</p>
+          </div>
+          <div class="feature">
+            <h3>Watch from the stage</h3>
+            <p>Live Monitor fills the display with the status of each enabled session. Click one to see it on its own. Press Esc to return to the session list.</p>
+          </div>
+          <div class="feature">
+            <h3>Recover a lost connection</h3>
+            <p>The app retries each session independently. It skips events missed during a dropout, so a drum hit won’t fire late. Send a fresh cue if you missed a preset change.</p>
+          </div>
+        </section>
+        <div class="guide-grid" id="rtp-install">
+          <section class="guide-card">
+            <h3>Set up on macOS</h3>
+            <ol>
+              <li>Quit any running copy from the menu bar. Open the DMG and drag <strong>OJE RTP.app</strong> to <strong>Applications</strong>. The image includes first-launch instructions.</li>
+              <li>Allow local network access. On a PlayAUDIO2D, set the session to <strong>Responder</strong> in Auracle X.</li>
+              <li>In <strong>Sessions</strong>, add the source, choose a destination, save and click <strong>Connect</strong>.</li>
+            </ol>
+          </section>
+          <section class="guide-card">
+            <h3>Check the whole MIDI path</h3>
+            <p>Choose the matching input in the receiving app. For a hardware module, check its MIDI channel.</p>
+            <p>Play a test cue and look for it in <strong>Activity</strong>. Then check the preset on the receiving device. A green connection tells you the network session and local port are ready. Only the device can confirm the change.</p>
+            <p>Windows x64 uses a different MIDI driver. The Windows build is currently for internal testing.</p>
+          </section>
+        </div>
       </div>
     </div>
 

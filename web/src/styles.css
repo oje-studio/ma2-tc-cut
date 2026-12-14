@@ -183,6 +183,7 @@ a:hover {
 .nav a:focus-visible,
 .nav-logo:focus-visible,
 .cta:focus-visible,
+.tool-detail .app-close:focus-visible,
 .hero-shot:focus-visible,
 footer.site a:focus-visible {
   outline: 2px solid var(--info);
@@ -350,7 +351,8 @@ footer.site a:focus-visible {
   color: var(--text-faint);
   font-size: 13px;
 }
-.guide-card ul {
+.guide-card ul,
+.guide-card ol {
   color: var(--text-muted);
   margin: 0 0 12px;
   padding-left: 20px;
@@ -1191,6 +1193,30 @@ footer.site .wrap {
 }
 .tools-section {
   padding-top: 0;
+  scroll-margin-top: 80px;
+}
+.tools-section h2.eyebrow {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.tools-grid + h2.eyebrow {
+  margin-top: var(--space-7);
+}
+@media (min-width: 1228px) {
+  .tools-grid.timecode-tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .tools-grid.playback-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .tool-detail .app-bar-sep,
+  .tool-detail .app-bar-tool {
+    display: none;
+  }
 }
 .tools-grid {
   display: grid;
@@ -1200,6 +1226,8 @@ footer.site .wrap {
   gap: 20px;
 }
 .tool-card {
+  container-type: inline-size;
+  position: relative;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -1236,6 +1264,7 @@ footer.site .wrap {
   display: block;
 }
 .tool-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -1273,6 +1302,7 @@ footer.site .wrap {
   line-height: 1.55;
 }
 .tool-go {
+  margin-top: auto;
   color: var(--action);
   font-weight: 700;
   font-size: 13px;
@@ -1280,6 +1310,24 @@ footer.site .wrap {
 }
 .tool-card:hover .tool-go {
   color: var(--action-hover);
+}
+/* Leave the full width for the name on narrow cards. */
+@container (max-width: 360px) {
+  .tool-tag {
+    position: absolute;
+    bottom: 18px;
+    right: 20px;
+  }
+  .tool-thumb.ma3-preview {
+    padding: 12px 20px;
+  }
+  .tool-thumb .ma3-preview-grid {
+    gap: 5px;
+    padding: 4px 0;
+  }
+  .tool-thumb .ma3-preview-grid i {
+    height: 9px;
+  }
 }
 
 /* ---- per-tool detail overlay ---- */
@@ -1331,6 +1379,26 @@ body.detail-open {
   object-fit: cover;
   object-position: top center;
   display: block;
+}
+.playback-shot img {
+  object-fit: contain;
+  object-position: center;
+}
+.detail-body [id$="-install"] {
+  scroll-margin-top: 72px;
+}
+.detail-intro .preview-note {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 16px 0 0;
+}
+.preview-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.detail-intro .cta-row .cta {
+  align-content: center;
 }
 .detail-intro h2 {
   font-size: clamp(26px, 3.2vw, 40px);

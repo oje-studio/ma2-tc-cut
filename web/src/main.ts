@@ -104,8 +104,13 @@ const DETAIL_TITLES: Record<string, string> = {
   ma3: "MA3 Timecode Tools — details",
   cuemon: "ØJE Cue Monitor — details",
   ltc: "LTC Generator — details",
+  playaudio2d: "PlayAUDIO2D Scenes — details",
+  "tune-control": "ØJE Tune Control — details",
+  rtp: "ØJE RTP — details",
 };
-function openDetail(slug: string): void {
+const catalog = document.querySelectorAll<HTMLElement>("body > nav, body > main, body > footer");
+let returnCard: HTMLElement | null = null;
+function openDetail(slug: string, card: HTMLElement | null = null): void {
   closeDetail();
   track(DETAIL_TITLES[slug] ?? slug, "#t/" + slug);
   const d = document.getElementById("detail-" + slug);
@@ -113,11 +118,17 @@ function openDetail(slug: string): void {
   d.classList.add("open");
   d.setAttribute("aria-hidden", "false");
   d.scrollTop = 0;
+  returnCard = card;
+  catalog.forEach((el) => { el.inert = true; });
+  d.querySelector<HTMLElement>("[data-close-detail]")?.focus({ preventScroll: true });
   document.body.classList.add("detail-open");
   history.replaceState(null, "", "#t/" + slug);
 }
 function closeDetail(): void {
-  document.querySelectorAll(".tool-detail").forEach((d) => {
+  catalog.forEach((el) => { el.inert = false; });
+  returnCard?.focus({ preventScroll: true });
+  returnCard = null;
+  document.querySelectorAll(".tool-detail.open").forEach((d) => {
     d.classList.remove("open");
     d.setAttribute("aria-hidden", "true");
   });
@@ -125,7 +136,7 @@ function closeDetail(): void {
   if (location.hash.startsWith("#t/")) history.replaceState(null, "", location.pathname + location.search);
 }
 document.querySelectorAll<HTMLElement>(".tool-card[data-detail]").forEach((card) =>
-  card.addEventListener("click", () => openDetail(card.dataset.detail!)),
+  card.addEventListener("click", () => openDetail(card.dataset.detail!, card)),
 );
 document.querySelectorAll<HTMLElement>("[data-close-detail]").forEach((b) =>
   b.addEventListener("click", () => closeDetail()),
@@ -174,7 +185,7 @@ function route(): void {
   } else if (hash === "#tool/ltc") {
     closeTool();
     void openLtc();
-  } else if (["#t/ma2", "#t/ma3", "#t/cuemon", "#t/ltc"].includes(hash)) {
+  } else if (hash.startsWith("#t/") && Object.hasOwn(DETAIL_TITLES, hash.slice(3))) {
     closeTool();
     closeLtc();
     openDetail(hash.slice(3));
